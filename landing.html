@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ImisebenziHub — Contract Management Made Simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="lp-nav" id="lpNav">
+    <div class="lp-nav-inner">
+      <a href="#" class="lp-logo">
+        <img src="logo.png" alt="ImisebenziHub" class="lp-logo-img" />
+        <div>
+          <h1>ImisebenziHub</h1>
+          <span>Management Suite</span>
+        </div>
+      </a>
+      <div class="lp-nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="lp-nav-right">
+        <a href="index.html" class="lp-btn lp-btn-ghost">Log In</a>
+        <a href="index.html" class="lp-btn lp-btn-primary">Get Started Free</a>
+      </div>
+      <button class="lp-hamburger" id="hamburger" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="lp-hero">
+    <div class="lp-hero-bg-shapes">
+      <div class="lp-shape lp-shape-1"></div>
+      <div class="lp-shape lp-shape-2"></div>
+      <div class="lp-shape lp-shape-3"></div>
+    </div>
+    <div class="lp-hero-inner">
+      <div class="lp-hero-content">
+        <span class="lp-badge">
+          <i data-lucide="sparkles" style="width:14px;height:14px;"></i> Built for South African Professionals
+        </span>
+        <h1>Manage Contracts<br />With <span class="lp-gradient-text">Confidence</span></h1>
+        <p>ImisebenziHub is the all-in-one dashboard for tracking contracts, managing meetings, organising departments, and staying on top of deadlines — no spreadsheets, no chaos.</p>
+        <div class="lp-hero-cta">
+          <a href="index.html" class="lp-btn lp-btn-primary lp-btn-lg">
+            <i data-lucide="rocket" style="width:18px;height:18px;"></i> Launch Dashboard
+          </a>
+          <a href="#features" class="lp-btn lp-btn-outline lp-btn-lg">
+            <i data-lucide="play-circle" style="width:18px;height:18px;"></i> See Features
+          </a>
+        </div>
+        <div class="lp-hero-stats">
+          <div class="lp-hero-stat">
+            <strong>100%</strong>
+            <span>Free to Use</span>
+          </div>
+          <div class="lp-hero-stat-divider"></div>
+          <div class="lp-hero-stat">
+            <strong>Offline</strong>
+            <span>Works Locally</span>
+          </div>
+          <div class="lp-hero-stat-divider"></div>
+          <div class="lp-hero-stat">
+            <strong>Secure</strong>
+            <span>Your Data, Your Device</span>
+          </div>
+        </div>
+      </div>
+      <div class="lp-hero-visual">
+        <div class="lp-dashboard-preview lp-float">
+          <div class="lp-preview-bar">
+            <div class="lp-dots"><span></span><span></span><span></span></div>
+            <img src="logo.png" alt="" class="lp-preview-logo" />
+            <span class="lp-preview-title">ImisebenziHub Dashboard</span>
+          </div>
+          <div class="lp-preview-body">
+            <div class="lp-preview-cards">
+              <div class="lp-pcard"><span class="lp-pcard-num">47</span><span>Contracts</span></div>
+              <div class="lp-pcard accent"><span class="lp-pcard-num">32</span><span>Active</span></div>
+              <div class="lp-pcard warn"><span class="lp-pcard-num">8</span><span>Deadlines</span></div>
+            </div>
+            <div class="lp-preview-total">
+              <span>Total Portfolio Value</span>
+              <strong>R 4.7 Billion</strong>
+            </div>
+            <div class="lp-preview-table">
+              <div class="lp-ptable-row header">
+                <span>Contract</span><span>Status</span><span>Value</span>
+              </div>
+              <div class="lp-ptable-row lp-row-slide" style="animation-delay:0.2s"><span>Gauteng Highway Upgrade</span><span class="lp-status active">Active</span><span>R 1.8B</span></div>
+              <div class="lp-ptable-row lp-row-slide" style="animation-delay:0.4s"><span>eThekwini Water Reticulation</span><span class="lp-status active">Active</span><span>R 960M</span></div>
+              <div class="lp-ptable-row lp-row-slide" style="animation-delay:0.6s"><span>Cape Town Rail Modernisation</span><span class="lp-status pending">Pending</span><span>R 1.2B</span></div>
+              <div class="lp-ptable-row lp-row-slide" style="animation-delay:0.8s"><span>Limpopo Hospital Build</span><span class="lp-status active">Active</span><span>R 540M</span></div>
+              <div class="lp-ptable-row lp-row-slide" style="animation-delay:1.0s"><span>NW Power Grid Expansion</span><span class="lp-status completed">Done</span><span>R 220M</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUSTED BY ===== -->
+  <section class="lp-trusted">
+    <p>Trusted across South Africa's biggest sectors</p>
+    <div class="lp-trusted-logos">
+      <span><i data-lucide="building-2" style="width:22px;height:22px;"></i> Government</span>
+      <span><i data-lucide="hard-hat" style="width:22px;height:22px;"></i> Construction</span>
+      <span><i data-lucide="stethoscope" style="width:22px;height:22px;"></i> Healthcare</span>
+      <span><i data-lucide="landmark" style="width:22px;height:22px;"></i> Finance</span>
+      <span><i data-lucide="graduation-cap" style="width:22px;height:22px;"></i> Education</span>
+      <span><i data-lucide="zap" style="width:22px;height:22px;"></i> Energy</span>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="lp-features" id="features">
+    <div class="lp-section-inner">
+      <div class="lp-section-header">
+        <span class="lp-badge"><i data-lucide="layers" style="width:14px;height:14px;"></i> Features</span>
+        <h2>Everything You Need,<br />Nothing You Don't</h2>
+        <p>Powerful tools in a clean, intuitive interface — purpose-built to cut admin overhead.</p>
+      </div>
+      <div class="lp-features-grid">
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon blue"><i data-lucide="file-text"></i></div>
+          <h3>Contract Management</h3>
+          <p>Create, edit, and track all contracts in one place with full details — value, dates, status, departments, and SA-specific fields.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon green"><i data-lucide="bar-chart-3"></i></div>
+          <h3>Live Dashboard</h3>
+          <p>Instant overview with animated stat cards, status charts, and smart filters so you always know where things stand.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon purple"><i data-lucide="calendar-check"></i></div>
+          <h3>Meetings Tracker</h3>
+          <p>Log upcoming and past meetings tied to contracts. Never miss a follow-up or deadline again.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon amber"><i data-lucide="building"></i></div>
+          <h3>Department View</h3>
+          <p>See contract distribution across departments with totals and active counts at a glance.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon red"><i data-lucide="check-square"></i></div>
+          <h3>To-Do Lists</h3>
+          <p>Personal task management with priorities, due dates, and optional contract linking to keep action items in context.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon teal"><i data-lucide="moon"></i></div>
+          <h3>Dark Mode</h3>
+          <p>Full dark theme that persists your preference — easy on the eyes during those late-night sessions.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon pink"><i data-lucide="file-down"></i></div>
+          <h3>PDF Export</h3>
+          <p>Generate clean, branded PDF reports for any contract in a single click — ready for print or email.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon indigo"><i data-lucide="database"></i></div>
+          <h3>Data Backup</h3>
+          <p>Export all data as JSON, import from backup, or clear everything — full control, zero cloud dependency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="lp-how" id="how-it-works">
+    <div class="lp-section-inner">
+      <div class="lp-section-header">
+        <span class="lp-badge"><i data-lucide="footprints" style="width:14px;height:14px;"></i> How It Works</span>
+        <h2>Up and Running in Minutes</h2>
+        <p>No sign-ups, no installations, no waiting. Just open and go.</p>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step">
+          <div class="lp-step-num">1</div>
+          <h3>Open the Dashboard</h3>
+          <p>Click "Launch Dashboard" — that's it. Everything runs right in your browser.</p>
+        </div>
+        <div class="lp-step-line"></div>
+        <div class="lp-step">
+          <div class="lp-step-num">2</div>
+          <h3>Add Your Contracts</h3>
+          <p>Fill in the details using the intuitive form — SA provinces, municipalities, Rand values, all built in.</p>
+        </div>
+        <div class="lp-step-line"></div>
+        <div class="lp-step">
+          <div class="lp-step-num">3</div>
+          <h3>Stay Organised</h3>
+          <p>Track deadlines, manage meetings, filter by status, export PDFs, and never lose sight of your contracts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="lp-testimonials" id="testimonials">
+    <div class="lp-section-inner">
+      <div class="lp-section-header">
+        <span class="lp-badge"><i data-lucide="message-circle" style="width:14px;height:14px;"></i> Testimonials</span>
+        <h2>What Users Are Saying</h2>
+      </div>
+      <div class="lp-testimonials-grid">
+        <div class="lp-testimonial-card">
+          <div class="lp-stars">★★★★★</div>
+          <p>"ImisebenziHub replaced our entire spreadsheet system. The dashboard gives me everything I need in seconds."</p>
+          <div class="lp-testimonial-author">
+            <div class="lp-avatar">TM</div>
+            <div>
+              <strong>Thabo Mokoena</strong>
+              <span>Project Manager, Gauteng</span>
+            </div>
+          </div>
+        </div>
+        <div class="lp-testimonial-card">
+          <div class="lp-stars">★★★★★</div>
+          <p>"The fact that it works offline and stores data locally is a game-changer for our rural office setup."</p>
+          <div class="lp-testimonial-author">
+            <div class="lp-avatar">NZ</div>
+            <div>
+              <strong>Nomsa Zulu</strong>
+              <span>Municipal Clerk, KwaZulu-Natal</span>
+            </div>
+          </div>
+        </div>
+        <div class="lp-testimonial-card">
+          <div class="lp-stars">★★★★★</div>
+          <p>"I love the dark mode and the PDF export. It looks professional — clients are always impressed."</p>
+          <div class="lp-testimonial-author">
+            <div class="lp-avatar">JV</div>
+            <div>
+              <strong>Johan van der Berg</strong>
+              <span>Contractor, Western Cape</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="lp-pricing" id="pricing">
+    <div class="lp-section-inner">
+      <div class="lp-section-header">
+        <span class="lp-badge"><i data-lucide="tag" style="width:14px;height:14px;"></i> Pricing</span>
+        <h2>Simple, Transparent, Free</h2>
+        <p>ImisebenziHub is completely free — no hidden fees, no subscriptions.</p>
+      </div>
+      <div class="lp-pricing-cards">
+        <div class="lp-pricing-card">
+          <div class="lp-pricing-header">
+            <h3>Free Forever</h3>
+            <div class="lp-price">R0<span>/month</span></div>
+          </div>
+          <ul class="lp-pricing-list">
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Unlimited contracts</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Full dashboard &amp; analytics</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Meetings &amp; departments</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> To-do task management</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> PDF export</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Dark mode</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Data backup &amp; restore</li>
+            <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Works offline</li>
+          </ul>
+          <a href="index.html" class="lp-btn lp-btn-primary lp-btn-lg" style="width:100%;text-align:center;">Get Started Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="lp-cta">
+    <div class="lp-section-inner" style="text-align:center;">
+      <img src="logo.png" alt="ImisebenziHub" class="lp-cta-logo" />
+      <h2>Ready to Take Control of Your Contracts?</h2>
+      <p>Join professionals across South Africa who trust ImisebenziHub to keep their work on track.</p>
+      <a href="index.html" class="lp-btn lp-btn-primary lp-btn-lg">
+        <i data-lucide="rocket" style="width:18px;height:18px;"></i> Launch Dashboard — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="lp-footer">
+    <div class="lp-footer-inner">
+      <div class="lp-footer-brand">
+        <img src="logo.png" alt="ImisebenziHub" class="lp-footer-logo" />
+        <div>
+          <h3>ImisebenziHub</h3>
+          <p>Contract management made simple for South African professionals.</p>
+        </div>
+      </div>
+      <div class="lp-footer-links">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="lp-footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Dashboard</a>
+        <a href="#testimonials">Testimonials</a>
+      </div>
+    </div>
+    <div class="lp-footer-bottom">
+      <p>&copy; 2026 ImisebenziHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Navbar scroll effect
+    window.addEventListener("scroll", () => {
+      document.getElementById("lpNav").classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      const icon = hamburger.querySelector("i");
+      icon.setAttribute("data-lucide", navLinks.classList.contains("open") ? "x" : "menu");
+      lucide.createIcons();
+    });
+
+    // Close mobile menu on link click
+    navLinks.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        const icon = hamburger.querySelector("i");
+        icon.setAttribute("data-lucide", "menu");
+        lucide.createIcons();
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", (e) => {
+        const target = document.querySelector(anchor.getAttribute("href"));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Animate elements on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("lp-visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".lp-feature-card, .lp-step, .lp-testimonial-card, .lp-pricing-card").forEach(el => {
+      el.classList.add("lp-animate");
+      observer.observe(el);
+    });
+
+    // Animate stat numbers in hero
+    function animateValue(el, end, duration) {
+      let start = 0;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        el.textContent = Math.floor(progress * end);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll(".lp-pcard-num").forEach(el => {
+            animateValue(el, parseInt(el.textContent), 1000);
+          });
+          heroObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    const preview = document.querySelector(".lp-dashboard-preview");
+    if (preview) heroObserver.observe(preview);
+  </script>
+</body>
+</html>
