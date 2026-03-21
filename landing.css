@@ -1,5 +1,5 @@
 /* ============================================
-   ImisebenziHub — Landing Page
+   Ingwe — Landing Page
    Dark navy, sharp, professional
    ============================================ */
 
@@ -680,23 +680,59 @@ body {
 }
 
 .lp-pricing-cards {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
 }
 
 .lp-pricing-card {
   background: var(--navy-900);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
-  padding: 44px;
-  max-width: 440px;
+  padding: 36px;
   width: 100%;
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.lp-pricing-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+.lp-pricing-featured {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, var(--navy-900) 40%);
+  transform: scale(1.04);
+  z-index: 1;
+}
+
+.lp-pricing-featured:hover {
+  border-color: var(--accent-light);
+  transform: scale(1.04) translateY(-4px);
+}
+
+.lp-popular-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 18px;
+  border-radius: 20px;
+  white-space: nowrap;
 }
 
 .lp-pricing-header {
   text-align: center;
-  margin-bottom: 28px;
-  padding-bottom: 28px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -710,7 +746,7 @@ body {
 }
 
 .lp-price {
-  font-size: 3rem;
+  font-size: 2.6rem;
   font-weight: 800;
   color: var(--white);
   letter-spacing: -0.04em;
@@ -722,22 +758,47 @@ body {
   color: var(--slate-500);
 }
 
+.lp-price-annual {
+  font-size: 0.76rem;
+  color: var(--slate-500);
+  margin-top: 6px;
+}
+
+.lp-pricing-desc {
+  font-size: 0.82rem;
+  color: var(--slate-400);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
 .lp-pricing-list {
   list-style: none;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .lp-pricing-list li {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 0;
-  font-size: 0.86rem;
+  padding: 8px 0;
+  font-size: 0.84rem;
   color: var(--slate-300);
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 .lp-pricing-list li:last-child { border-bottom: none; }
+
+/* outline button for Standard/Enterprise */
+.lp-btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--white);
+}
+
+.lp-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.3);
+}
 
 /* ===== CTA ===== */
 
@@ -955,6 +1016,16 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .lp-pricing-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-pricing-featured {
+    grid-column: span 2;
+    max-width: 480px;
+    justify-self: center;
+  }
+
   .lp-footer-inner {
     grid-template-columns: 1fr 1fr;
   }
@@ -997,6 +1068,12 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .lp-pricing-cards {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
   .lp-steps {
     flex-direction: column;
     align-items: center;
@@ -1011,6 +1088,20 @@ body {
 
   .lp-testimonials-grid {
     grid-template-columns: 1fr;
+  }
+
+  .lp-pricing-cards {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .lp-pricing-featured {
+    transform: none;
+  }
+
+  .lp-pricing-featured:hover {
+    transform: translateY(-4px);
   }
 
   .lp-section-header h2 { font-size: 1.6rem; }

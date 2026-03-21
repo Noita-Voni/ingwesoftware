@@ -451,7 +451,7 @@ exportPdfBtn.addEventListener("click", () => {
   <p>Contract Report — ${safeNumber.innerHTML}</p>
 </div>
 <table>${tableRows}</table>
-<div class="footer">Generated on ${new Date().toLocaleDateString("en-ZA")} — ImisebenziHub Management Suite</div>
+<div class="footer">Generated on ${new Date().toLocaleDateString("en-ZA")} — Ingwe Management Suite</div>
 <script>window.onload = function() { window.print(); }<\/script>
 </body></html>`);
   printWindow.document.close();
