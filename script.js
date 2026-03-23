@@ -2,15 +2,10 @@
 lucide.createIcons();
 
 // ===== Require Onboarding Before Dashboard Access =====
-const dashboardParams = new URLSearchParams(window.location.search);
-if (dashboardParams.get("owner") === "1") {
-  localStorage.setItem("ingweOwnerAccess", "true");
-}
-
 const onboardingState = JSON.parse(localStorage.getItem("ingweOnboarding") || "null");
-const hasOwnerAccess = localStorage.getItem("ingweOwnerAccess") === "true";
+const isLocalDevelopment = window.location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(window.location.hostname);
 
-if ((!onboardingState || !onboardingState.complete) && !hasOwnerAccess) {
+if ((!onboardingState || !onboardingState.complete) && !isLocalDevelopment) {
   window.location.href = "signup.html";
 }
 
