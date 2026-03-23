@@ -12,11 +12,14 @@
 </head>
 <body>
 
+  <!-- Floating particles background -->
+  <div class="lp-particles" id="lpParticles"></div>
+
   <!-- ===== NAVBAR ===== -->
   <nav class="lp-nav" id="lpNav">
     <div class="lp-nav-inner">
       <a href="#" class="lp-logo">
-        <img src="logo.png" alt="ImisebenziHub" class="lp-logo-img" />
+          <img src="logo.png" alt="Ingwe" class="lp-logo-img" />
         <div>
           <h1>Ingwe</h1>
           <span>Management Suite</span>
@@ -29,8 +32,8 @@
         <a href="#pricing">Pricing</a>
       </div>
       <div class="lp-nav-right">
-        <a href="index.html" class="lp-btn lp-btn-ghost">Log In</a>
-        <a href="index.html" class="lp-btn lp-btn-primary">Get Started Free</a>
+        <a href="signup.html" class="lp-btn lp-btn-ghost">Sign Up</a>
+        <a href="signup.html" class="lp-btn lp-btn-primary">Start Setup</a>
       </div>
       <button class="lp-hamburger" id="hamburger" aria-label="Toggle menu">
         <i data-lucide="menu"></i>
@@ -53,8 +56,8 @@
         <h1>Manage Contracts<br />With <span class="lp-gradient-text">Confidence</span></h1>
         <p>Ingwe is the all-in-one dashboard for tracking contracts, managing meetings, organising departments, and staying on top of deadlines — no spreadsheets, no chaos.</p>
         <div class="lp-hero-cta">
-          <a href="index.html" class="lp-btn lp-btn-primary lp-btn-lg">
-            <i data-lucide="rocket" style="width:18px;height:18px;"></i> Launch Dashboard
+          <a href="signup.html" class="lp-btn lp-btn-primary lp-btn-lg">
+            <i data-lucide="rocket" style="width:18px;height:18px;"></i> Start Setup
           </a>
           <a href="#features" class="lp-btn lp-btn-outline lp-btn-lg">
             <i data-lucide="play-circle" style="width:18px;height:18px;"></i> See Features
@@ -62,8 +65,8 @@
         </div>
         <div class="lp-hero-stats">
           <div class="lp-hero-stat">
-            <strong>100%</strong>
-            <span>Free to Use</span>
+            <strong>14 Days</strong>
+            <span>Free Trial</span>
           </div>
           <div class="lp-hero-stat-divider"></div>
           <div class="lp-hero-stat">
@@ -182,25 +185,25 @@
       <div class="lp-section-header">
         <span class="lp-badge"><i data-lucide="footprints" style="width:14px;height:14px;"></i> How It Works</span>
         <h2>Up and Running in Minutes</h2>
-        <p>No sign-ups, no installations, no waiting. Just open and go.</p>
+        <p>Choose a plan, complete onboarding, and launch a workspace tailored to your company.</p>
       </div>
       <div class="lp-steps">
         <div class="lp-step">
           <div class="lp-step-num">1</div>
-          <h3>Open the Dashboard</h3>
-          <p>Click "Launch Dashboard" — that's it. Everything runs right in your browser.</p>
+          <h3>Create Your Workspace</h3>
+          <p>Select your plan and enter your personal and company details to start onboarding.</p>
         </div>
         <div class="lp-step-line"></div>
         <div class="lp-step">
           <div class="lp-step-num">2</div>
-          <h3>Add Your Contracts</h3>
-          <p>Fill in the details using the intuitive form — SA provinces, municipalities, Rand values, all built in.</p>
+          <h3>Configure Your Team</h3>
+          <p>Set your role, department, business unit, and operating province so Ingwe is ready from day one.</p>
         </div>
         <div class="lp-step-line"></div>
         <div class="lp-step">
           <div class="lp-step-num">3</div>
-          <h3>Stay Organised</h3>
-          <p>Track deadlines, manage meetings, filter by status, export PDFs, and never lose sight of your contracts.</p>
+          <h3>Launch Your Dashboard</h3>
+          <p>Enter Ingwe with your workspace details saved, then add contracts and start managing delivery.</p>
         </div>
       </div>
     </div>
@@ -279,7 +282,7 @@
             <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Dark mode</li>
             <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Single user</li>
           </ul>
-          <a href="index.html" class="lp-btn lp-btn-outline lp-btn-lg" style="width:100%;text-align:center;">Start 14-Day Trial</a>
+          <a href="signup.html?plan=standard" class="lp-btn lp-btn-outline lp-btn-lg" style="width:100%;text-align:center;">Start Setup</a>
         </div>
 
         <!-- PREMIUM (highlighted) -->
@@ -302,7 +305,7 @@
             <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Up to 3 team members</li>
             <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Priority email support</li>
           </ul>
-          <a href="index.html" class="lp-btn lp-btn-primary lp-btn-lg" style="width:100%;text-align:center;">Start 14-Day Trial</a>
+          <a href="signup.html?plan=premium" class="lp-btn lp-btn-primary lp-btn-lg" style="width:100%;text-align:center;">Start Setup</a>
         </div>
 
         <!-- ENTERPRISE -->
@@ -325,7 +328,7 @@
             <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Dedicated account manager</li>
             <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Phone &amp; WhatsApp support</li>
           </ul>
-          <a href="index.html" class="lp-btn lp-btn-outline lp-btn-lg" style="width:100%;text-align:center;">Contact Sales</a>
+          <a href="signup.html?plan=enterprise" class="lp-btn lp-btn-outline lp-btn-lg" style="width:100%;text-align:center;">Request Enterprise Setup</a>
         </div>
 
       </div>
@@ -335,11 +338,11 @@
   <!-- ===== CTA ===== -->
   <section class="lp-cta">
     <div class="lp-section-inner" style="text-align:center;">
-      <img src="logo.png" alt="ImisebenziHub" class="lp-cta-logo" />
+      <img src="logo.png" alt="Ingwe" class="lp-cta-logo" />
       <h2>Ready to Take Control of Your Contracts?</h2>
-      <p>Join professionals across South Africa who trust ImisebenziHub to keep their work on track.</p>
-      <a href="index.html" class="lp-btn lp-btn-primary lp-btn-lg">
-        <i data-lucide="rocket" style="width:18px;height:18px;"></i> Start Your 14-Day Free Trial
+      <p>Join professionals across South Africa who trust Ingwe to keep their work on track.</p>
+      <a href="signup.html" class="lp-btn lp-btn-primary lp-btn-lg">
+        <i data-lucide="rocket" style="width:18px;height:18px;"></i> Create Your Workspace
       </a>
     </div>
   </section>
@@ -348,9 +351,9 @@
   <footer class="lp-footer">
     <div class="lp-footer-inner">
       <div class="lp-footer-brand">
-        <img src="logo.png" alt="ImisebenziHub" class="lp-footer-logo" />
+        <img src="logo.png" alt="Ingwe" class="lp-footer-logo" />
         <div>
-          <h3>ImisebenziHub</h3>
+          <h3>Ingwe</h3>
           <p>Contract management made simple for South African professionals.</p>
         </div>
       </div>
@@ -362,17 +365,33 @@
       </div>
       <div class="lp-footer-links">
         <h4>Quick Links</h4>
-        <a href="index.html">Dashboard</a>
+        <a href="signup.html">Get Started</a>
         <a href="#testimonials">Testimonials</a>
       </div>
     </div>
     <div class="lp-footer-bottom">
-      <p>&copy; 2026 ImisebenziHub. All rights reserved.</p>
+      <p>&copy; 2026 Ingwe. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
     lucide.createIcons();
+
+    // ===== Floating Particles =====
+    (function() {
+      const container = document.getElementById('lpParticles');
+      const count = 25;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'lp-particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+        p.style.animationDuration = (12 + Math.random() * 20) + 's';
+        p.style.animationDelay = (Math.random() * 15) + 's';
+        p.style.opacity = '0';
+        container.appendChild(p);
+      }
+    })();
 
     // Navbar scroll effect
     window.addEventListener("scroll", () => {
@@ -410,18 +429,44 @@
       });
     });
 
-    // Animate elements on scroll
+    // ===== Scroll-reveal with stagger =====
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("lp-visible");
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
 
-    document.querySelectorAll(".lp-feature-card, .lp-step, .lp-testimonial-card, .lp-pricing-card").forEach(el => {
-      el.classList.add("lp-animate");
+    // Feature cards, steps, testimonials, pricing cards — stagger them
+    [
+      { selector: '.lp-feature-card', parent: '.lp-features-grid' },
+      { selector: '.lp-testimonial-card', parent: '.lp-testimonials-grid' },
+      { selector: '.lp-pricing-card', parent: '.lp-pricing-cards' },
+    ].forEach(group => {
+      document.querySelectorAll(group.selector).forEach((el, i) => {
+        el.classList.add('lp-animate', 'lp-delay-' + (i + 1));
+        observer.observe(el);
+      });
+    });
+
+    // Steps + step lines
+    document.querySelectorAll('.lp-step, .lp-step-line').forEach((el, i) => {
+      el.classList.add('lp-animate', 'lp-delay-' + (i + 1));
       observer.observe(el);
+    });
+
+    // Section headers — animate badge, h2, p separately
+    document.querySelectorAll('.lp-section-header').forEach(header => {
+      header.classList.add('lp-section-animate');
+      const sectionObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('lp-section-visible');
+          }
+        });
+      }, { threshold: 0.3 });
+      sectionObs.observe(header);
     });
 
     // Animate stat numbers in hero
@@ -439,10 +484,15 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           document.querySelectorAll(".lp-pcard-num").forEach(el => {
-            animateValue(el, parseInt(el.textContent), 1000);
+            animateValue(el, parseInt(el.textContent), 1200);
           });
           heroObserver.disconnect();
         }
+      });
+    }, { threshold: 0.3 });
+    const preview = document.querySelector(".lp-dashboard-preview");
+    if (preview) heroObserver.observe(preview);
+  </script>
       });
     }, { threshold: 0.3 });
     const preview = document.querySelector(".lp-dashboard-preview");

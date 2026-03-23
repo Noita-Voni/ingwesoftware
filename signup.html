@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingwe — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="signup.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="signup-shell">
+    <aside class="signup-side">
+      <a href="landing.html" class="signup-brand">
+        <img src="logo.png" alt="Ingwe" class="signup-logo" />
+        <div>
+          <h1>Ingwe</h1>
+          <span>Management Suite</span>
+        </div>
+      </a>
+
+      <div class="signup-side-copy">
+        <span class="signup-badge"><i data-lucide="shield-check"></i> Secure onboarding</span>
+        <h2>Set up your company workspace before you enter the dashboard.</h2>
+        <p>Capture your business details, choose a plan, and personalize the workspace so Ingwe is ready for your team from day one.</p>
+      </div>
+
+      <div class="signup-points">
+        <div class="signup-point">
+          <i data-lucide="building-2"></i>
+          <div>
+            <strong>Company-first setup</strong>
+            <span>Store your organization details and preferred plan.</span>
+          </div>
+        </div>
+        <div class="signup-point">
+          <i data-lucide="users"></i>
+          <div>
+            <strong>Ready for your team</strong>
+            <span>Capture owner, role, department, and operating region.</span>
+          </div>
+        </div>
+        <div class="signup-point">
+          <i data-lucide="layout-dashboard"></i>
+          <div>
+            <strong>Instant dashboard access</strong>
+            <span>Finish signup and continue straight into Ingwe.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="signup-main">
+      <div class="signup-card">
+        <div class="signup-card-header">
+          <span class="signup-step">Step 1 of 1</span>
+          <h2>Create Your Ingwe Workspace</h2>
+          <p>Enter your details below to start your onboarding and unlock the dashboard.</p>
+        </div>
+
+        <form id="signupForm" class="signup-form">
+          <section class="signup-section">
+            <div class="signup-section-title">
+              <i data-lucide="user-round"></i>
+              <h3>Your Details</h3>
+            </div>
+            <div class="signup-grid two-col">
+              <label class="signup-field">
+                <span>Full Name</span>
+                <input type="text" id="fullName" placeholder="e.g. Sibusiso Dlamini" required />
+              </label>
+              <label class="signup-field">
+                <span>Work Email</span>
+                <input type="email" id="email" placeholder="you@company.co.za" required />
+              </label>
+              <label class="signup-field">
+                <span>Phone Number</span>
+                <input type="tel" id="phone" placeholder="e.g. 082 123 4567" required />
+              </label>
+              <label class="signup-field">
+                <span>Role</span>
+                <input type="text" id="role" placeholder="e.g. Contracts Manager" required />
+              </label>
+            </div>
+          </section>
+
+          <section class="signup-section">
+            <div class="signup-section-title">
+              <i data-lucide="briefcase-business"></i>
+              <h3>Company Details</h3>
+            </div>
+            <div class="signup-grid two-col">
+              <label class="signup-field">
+                <span>Company Name</span>
+                <input type="text" id="companyName" placeholder="e.g. Ingwe Projects (Pty) Ltd" required />
+              </label>
+              <label class="signup-field">
+                <span>Department / Business Unit</span>
+                <input type="text" id="department" placeholder="e.g. Infrastructure Delivery" required />
+              </label>
+              <label class="signup-field">
+                <span>Industry</span>
+                <select id="industry" required>
+                  <option value="">Select industry</option>
+                  <option>Construction</option>
+                  <option>Engineering</option>
+                  <option>Consulting</option>
+                  <option>Public Sector</option>
+                  <option>Facilities Management</option>
+                  <option>Energy</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="signup-field">
+                <span>Primary Province</span>
+                <select id="province" required>
+                  <option value="">Select province</option>
+                  <option>Eastern Cape</option>
+                  <option>Free State</option>
+                  <option>Gauteng</option>
+                  <option>KwaZulu-Natal</option>
+                  <option>Limpopo</option>
+                  <option>Mpumalanga</option>
+                  <option>North West</option>
+                  <option>Northern Cape</option>
+                  <option>Western Cape</option>
+                </select>
+              </label>
+              <label class="signup-field">
+                <span>Company Size</span>
+                <select id="companySize" required>
+                  <option value="">Select size</option>
+                  <option>1-10 employees</option>
+                  <option>11-50 employees</option>
+                  <option>51-200 employees</option>
+                  <option>201-500 employees</option>
+                  <option>500+ employees</option>
+                </select>
+              </label>
+              <label class="signup-field">
+                <span>Registration Number</span>
+                <input type="text" id="registrationNumber" placeholder="Optional" />
+              </label>
+            </div>
+          </section>
+
+          <section class="signup-section">
+            <div class="signup-section-title">
+              <i data-lucide="credit-card"></i>
+              <h3>Plan Selection</h3>
+            </div>
+            <div class="signup-grid two-col">
+              <label class="signup-field">
+                <span>Choose Plan</span>
+                <select id="plan" required>
+                  <option value="">Select plan</option>
+                  <option value="standard">Standard</option>
+                  <option value="premium">Premium</option>
+                  <option value="enterprise">Enterprise</option>
+                </select>
+              </label>
+              <label class="signup-field">
+                <span>Expected Team Size</span>
+                <input type="number" id="teamSize" min="1" placeholder="e.g. 8" required />
+              </label>
+            </div>
+            <label class="signup-field signup-field-full">
+              <span>Business Address</span>
+              <textarea id="address" rows="4" placeholder="Street address, city, province"></textarea>
+            </label>
+          </section>
+
+          <div class="signup-actions">
+            <a href="landing.html" class="signup-link">Back to landing page</a>
+            <button type="submit" class="signup-submit">
+              <i data-lucide="arrow-right"></i>
+              Complete Signup
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const params = new URLSearchParams(window.location.search);
+    const planField = document.getElementById("plan");
+    const requestedPlan = params.get("plan");
+    if (["standard", "premium", "enterprise"].includes(requestedPlan)) {
+      planField.value = requestedPlan;
+    }
+
+    const existingProfile = JSON.parse(localStorage.getItem("profile") || "{}");
+    const existingCompany = JSON.parse(localStorage.getItem("companyProfile") || "{}");
+
+    document.getElementById("fullName").value = existingProfile.name || "";
+    document.getElementById("email").value = existingProfile.email || "";
+    document.getElementById("role").value = existingProfile.role || "";
+    document.getElementById("department").value = existingProfile.department || existingCompany.department || "";
+    document.getElementById("phone").value = existingCompany.phone || "";
+    document.getElementById("companyName").value = existingCompany.companyName || "";
+    document.getElementById("industry").value = existingCompany.industry || "";
+    document.getElementById("province").value = existingCompany.province || "";
+    document.getElementById("companySize").value = existingCompany.companySize || "";
+    document.getElementById("registrationNumber").value = existingCompany.registrationNumber || "";
+    document.getElementById("teamSize").value = existingCompany.teamSize || "";
+    document.getElementById("address").value = existingCompany.address || "";
+    if (!planField.value) planField.value = existingCompany.plan || "";
+
+    document.getElementById("signupForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const profile = {
+        name: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        role: document.getElementById("role").value.trim(),
+        department: document.getElementById("department").value.trim(),
+      };
+
+      const companyProfile = {
+        companyName: document.getElementById("companyName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        industry: document.getElementById("industry").value,
+        province: document.getElementById("province").value,
+        companySize: document.getElementById("companySize").value,
+        registrationNumber: document.getElementById("registrationNumber").value.trim(),
+        teamSize: document.getElementById("teamSize").value,
+        address: document.getElementById("address").value.trim(),
+        department: document.getElementById("department").value.trim(),
+        plan: document.getElementById("plan").value,
+      };
+
+      localStorage.setItem("profile", JSON.stringify(profile));
+      localStorage.setItem("companyProfile", JSON.stringify(companyProfile));
+      localStorage.setItem("ingweOnboarding", JSON.stringify({
+        complete: true,
+        completedAt: new Date().toISOString(),
+        plan: companyProfile.plan,
+      }));
+
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

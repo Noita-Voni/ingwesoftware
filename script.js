@@ -1,6 +1,19 @@
 // ===== Initialize Lucide Icons =====
 lucide.createIcons();
 
+// ===== Require Onboarding Before Dashboard Access =====
+const dashboardParams = new URLSearchParams(window.location.search);
+if (dashboardParams.get("owner") === "1") {
+  localStorage.setItem("ingweOwnerAccess", "true");
+}
+
+const onboardingState = JSON.parse(localStorage.getItem("ingweOnboarding") || "null");
+const hasOwnerAccess = localStorage.getItem("ingweOwnerAccess") === "true";
+
+if ((!onboardingState || !onboardingState.complete) && !hasOwnerAccess) {
+  window.location.href = "signup.html";
+}
+
 // ===== DOM Elements =====
 const openModalBtn = document.getElementById("openModalBtn");
 const openModalBtnContracts = document.getElementById("openModalBtnContracts");
@@ -447,7 +460,7 @@ exportPdfBtn.addEventListener("click", () => {
   @media print { body { padding: 20px; } }
 </style></head><body>
 <div class="header">
-  <h1>ImisebenziHub</h1>
+  <h1>Ingwe</h1>
   <p>Contract Report — ${safeNumber.innerHTML}</p>
 </div>
 <table>${tableRows}</table>
@@ -1041,7 +1054,7 @@ document.getElementById("exportDataBtn").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "imisebenzihub-backup.json";
+  a.download = "ingwe-backup.json";
   a.click();
   URL.revokeObjectURL(url);
 });
