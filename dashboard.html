@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingwe — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top-navbar">
+      <a href="index.html" class="navbar-brand" style="text-decoration:none;color:inherit;">
+          <img src="logo.png" alt="Ingwe" class="navbar-logo" />
+        <span class="brand-tagline">Management Suite</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" data-page="dashboard" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="#" data-page="contracts"><i data-lucide="file-text"></i> Contracts</a>
+        <a href="#" data-page="discover"><i data-lucide="compass"></i> Discover</a>
+        <a href="#" data-page="meetings"><i data-lucide="calendar"></i> Meetings</a>
+        <a href="#" data-page="departments"><i data-lucide="building-2"></i> Departments</a>
+        <a href="#" data-page="todos"><i data-lucide="check-square"></i> To-Do</a>
+        <a href="#" data-page="profile"><i data-lucide="user"></i> Profile</a>
+      </nav>
+      <div class="navbar-right">
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+          <i data-lucide="moon" class="theme-icon-dark" style="width:18px;height:18px;"></i>
+          <i data-lucide="sun" class="theme-icon-light" style="width:18px;height:18px;"></i>
+        </button>
+        <button class="notification-bell" id="notificationBell" title="Notifications">
+          <i data-lucide="bell" style="width:20px;height:20px;"></i>
+          <span class="notification-dot" id="notificationDot"></span>
+        </button>
+        <div class="navbar-avatar" id="navbarAvatar" title="Profile">U</div>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">&#9776;</button>
+    </header>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <main class="main-content">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <section id="page-dashboard" class="page active-page">
+        <header class="topbar">
+          <div>
+            <h1 id="dashboardGreeting">Contracts Dashboard</h1>
+            <p>Manage contracts, meetings, deadlines, and departments professionally.</p>
+          </div>
+          <div class="topbar-actions">
+            <input type="text" id="searchInput" placeholder="Search contracts..." />
+            <button id="openModalBtn" class="primary-btn"><i data-lucide="plus" style="width:16px;height:16px;"></i> Add Contract</button>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <h3 id="totalContracts">0</h3>
+            <p>Total Contracts</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="activeContracts">0</h3>
+            <p>Active Contracts</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="upcomingDeadlines">0</h3>
+            <p>Upcoming Deadlines</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="meetingsThisWeek">0</h3>
+            <p>Meetings This Week</p>
+          </div>
+        </section>
+
+        <!-- Status Chart -->
+        <section class="dashboard-row">
+          <div class="chart-card">
+            <div class="section-header">
+              <h2>Contract Status Overview</h2>
+            </div>
+            <div id="statusChart" class="status-chart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="section-header">
+              <h2>Quick Filters</h2>
+              <p class="section-subtitle">Click a status to filter the table below</p>
+            </div>
+            <div id="statusFilters" class="status-filters">
+              <button class="filter-badge filter-all active" data-filter="all">All</button>
+              <button class="filter-badge filter-active" data-filter="Active">Active</button>
+              <button class="filter-badge filter-pending" data-filter="Pending">Pending</button>
+              <button class="filter-badge filter-completed" data-filter="Completed">Completed</button>
+              <button class="filter-badge filter-onhold" data-filter="On Hold">On Hold</button>
+              <button class="filter-badge filter-cancelled" data-filter="Cancelled">Cancelled</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-section">
+          <div class="section-header">
+            <h2>Current Projects / Contracts</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="title">Contract Title <span class="sort-icon">&#8597;</span></th>
+                  <th class="sortable" data-sort="number">Contract No. <span class="sort-icon">&#8597;</span></th>
+                  <th>Department</th>
+                  <th>Province</th>
+                  <th>Municipality</th>
+                  <th>Contract Type</th>
+                  <th class="sortable" data-sort="endDate">End Date <span class="sort-icon">&#8597;</span></th>
+                  <th>Status</th>
+                  <th class="sortable" data-sort="value">Value <span class="sort-icon">&#8597;</span></th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody id="contractTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== CONTRACTS PAGE ===== -->
+      <section id="page-contracts" class="page">
+        <header class="topbar">
+          <div>
+            <h1>All Contracts</h1>
+            <p>View, edit, and manage all your contracts.</p>
+          </div>
+          <div class="topbar-actions">
+            <input type="text" id="contractsSearchInput" placeholder="Search contracts..." />
+            <button id="openModalBtnContracts" class="primary-btn"><i data-lucide="plus" style="width:16px;height:16px;"></i> Add Contract</button>
+          </div>
+        </header>
+
+        <section class="table-section">
+          <div class="section-header">
+            <h2>Contract Registry</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Contract Title</th>
+                  <th>Contract No.</th>
+                  <th>Department</th>
+                  <th>Province</th>
+                  <th>Municipality</th>
+                  <th>Type</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Status</th>
+                  <th>Value</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="contractsFullTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== MEETINGS PAGE ===== -->
+      <section id="page-meetings" class="page">
+        <header class="topbar">
+          <div>
+            <h1>Meetings</h1>
+            <p>Track upcoming and past meetings linked to contracts.</p>
+          </div>
+        </header>
+
+        <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-card">
+            <h3 id="meetingsTotal">0</h3>
+            <p>Total Meetings</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="meetingsUpcoming">0</h3>
+            <p>Upcoming</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="meetingsPast">0</h3>
+            <p>Past</p>
+          </div>
+        </section>
+
+        <section class="table-section">
+          <div class="section-header">
+            <h2>Meeting Schedule</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Meeting Date</th>
+                  <th>Contract Title</th>
+                  <th>Contract No.</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Assigned Person</th>
+                </tr>
+              </thead>
+              <tbody id="meetingsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== DISCOVER PAGE ===== -->
+      <section id="page-discover" class="page">
+        <header class="topbar">
+          <div>
+            <h1>Discover Contracts</h1>
+            <p>Explore recently added and upcoming contracts. Get insights into new opportunities.</p>
+          </div>
+          <div class="topbar-actions">
+            <input type="text" id="discoverSearchInput" placeholder="Search by title, department, province..." />
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <h3 id="discoverNew">0</h3>
+            <p>Added (Last 30 Days)</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="discoverPending">0</h3>
+            <p>Pending Contracts</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="discoverTotalValue">R 0</h3>
+            <p>Total Pipeline Value</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="discoverProvinces">0</h3>
+            <p>Provinces Active</p>
+          </div>
+        </section>
+
+        <section class="table-section">
+          <div class="section-header">
+            <h2>Latest Contracts</h2>
+            <p class="section-subtitle">Sorted by most recently added. Click a row to view full details.</p>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Contract Title</th>
+                  <th>Contract No.</th>
+                  <th>Department</th>
+                  <th>Province</th>
+                  <th>Type</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                  <th>End Date</th>
+                </tr>
+              </thead>
+              <tbody id="discoverTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="discover-breakdown">
+          <div class="table-section">
+            <div class="section-header">
+              <h2>Contracts by Province</h2>
+            </div>
+            <div id="provinceBreakdown" class="breakdown-grid"></div>
+          </div>
+          <div class="table-section">
+            <div class="section-header">
+              <h2>Contracts by Type</h2>
+            </div>
+            <div id="typeBreakdown" class="breakdown-grid"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== DEPARTMENTS PAGE ===== -->
+      <section id="page-departments" class="page">
+        <header class="topbar">
+          <div>
+            <h1>Departments</h1>
+            <p>Overview of contracts grouped by government department or organisation.</p>
+          </div>
+        </header>
+
+        <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-card">
+            <h3 id="deptCount">0</h3>
+            <p>Total Departments</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="deptTotalValue">R 0</h3>
+            <p>Combined Contract Value</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="deptTopDept">—</h3>
+            <p>Largest Department</p>
+          </div>
+        </section>
+
+        <div id="departmentCards" class="departments-grid"></div>
+      </section>
+
+      <!-- ===== TO-DO PAGE ===== -->
+      <section id="page-todos" class="page">
+        <header class="topbar">
+          <div>
+            <h1>To-Do List</h1>
+            <p>Track your tasks, reminders, and action items.</p>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <h3 id="todoTotal">0</h3>
+            <p>Total Tasks</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="todoPending">0</h3>
+            <p>Pending</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="todoCompleted">0</h3>
+            <p>Completed</p>
+          </div>
+        </section>
+
+        <section class="table-section">
+          <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <h2>My Tasks</h2>
+            <div class="todo-filters" id="todoFilters">
+              <button class="filter-badge filter-all active" data-filter="all">All</button>
+              <button class="filter-badge filter-active" data-filter="pending">Pending</button>
+              <button class="filter-badge filter-completed" data-filter="completed">Done</button>
+            </div>
+          </div>
+
+          <form id="todoForm" class="todo-input-row">
+            <input type="text" id="todoText" placeholder="What needs to be done?" required />
+            <select id="todoPriority">
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="Low">Low</option>
+            </select>
+            <input type="date" id="todoDueDate" />
+            <select id="todoLinkedContract">
+              <option value="">Link to Contract (optional)</option>
+            </select>
+            <button type="submit" class="primary-btn"><i data-lucide="plus" style="width:16px;height:16px;"></i> Add</button>
+          </form>
+
+          <div id="todoList" class="todo-list"></div>
+        </section>
+      </section>
+
+      <!-- ===== PROFILE PAGE ===== -->
+      <section id="page-profile" class="page">
+        <header class="topbar">
+          <div>
+            <h1>Profile</h1>
+            <p>Manage your account settings and preferences.</p>
+          </div>
+        </header>
+
+        <section class="profile-card">
+          <div class="profile-avatar">
+            <div class="avatar-circle">U</div>
+          </div>
+          <form id="profileForm" class="profile-form">
+            <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="form-group">
+                <label for="profileName">Full Name</label>
+                <input type="text" id="profileName" placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="profileEmail">Email</label>
+                <input type="email" id="profileEmail" placeholder="Your email address" />
+              </div>
+              <div class="form-group">
+                <label for="profileRole">Role</label>
+                <input type="text" id="profileRole" placeholder="e.g. Contract Manager" />
+              </div>
+              <div class="form-group">
+                <label for="profileDepartment">Department</label>
+                <input type="text" id="profileDepartment" placeholder="Your department" />
+              </div>
+            </div>
+            <button type="submit" class="primary-btn submit-btn">Save Profile</button>
+          </form>
+        </section>
+
+        <section class="table-section" style="margin-top: 24px;">
+          <div class="section-header">
+            <h2>Data Management</h2>
+          </div>
+          <div class="data-actions">
+            <button id="exportDataBtn" class="primary-btn"><i data-lucide="download" style="width:16px;height:16px;"></i> Export Data (JSON)</button>
+            <label class="primary-btn import-btn">
+              <i data-lucide="upload" style="width:16px;height:16px;"></i> Import Data
+              <input type="file" id="importDataInput" accept=".json" hidden />
+            </label>
+            <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal hidden" id="contractModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New Contract</h2>
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+
+      <form id="contractForm" class="contract-form">
+
+        <div class="form-section-title">Contract Details</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Contract Title</label>
+            <input type="text" id="title" placeholder="e.g. Road Infrastructure Phase 2" required />
+          </div>
+          <div class="form-group">
+            <label for="number">Contract Number</label>
+            <input type="text" id="number" placeholder="e.g. CNT-2026-0042" required />
+          </div>
+          <div class="form-group">
+            <label for="department">Government Department / Organisation</label>
+            <input type="text" id="department" placeholder="e.g. Department of Public Works" required />
+          </div>
+          <div class="form-group">
+            <label for="province">Province</label>
+            <select id="province" required>
+              <option value="">Select Province</option>
+              <option value="Eastern Cape">Eastern Cape</option>
+              <option value="Free State">Free State</option>
+              <option value="Gauteng">Gauteng</option>
+              <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+              <option value="Limpopo">Limpopo</option>
+              <option value="Mpumalanga">Mpumalanga</option>
+              <option value="North West">North West</option>
+              <option value="Northern Cape">Northern Cape</option>
+              <option value="Western Cape">Western Cape</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="municipality">Municipality</label>
+            <input type="text" id="municipality" placeholder="e.g. City of Tshwane" required />
+          </div>
+          <div class="form-group">
+            <label for="type">Contract Type</label>
+            <select id="type" required>
+              <option value="">Select Type</option>
+              <option value="Construction">Construction</option>
+              <option value="Consulting">Consulting</option>
+              <option value="Supply">Supply</option>
+              <option value="Service">Service</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="IT">IT</option>
+              <option value="Professional Services">Professional Services</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title">Dates & Financial</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" required />
+          </div>
+          <div class="form-group">
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate" required />
+          </div>
+          <div class="form-group">
+            <label for="renewalDate">Renewal Date</label>
+            <input type="date" id="renewalDate" />
+          </div>
+          <div class="form-group">
+            <label for="value">Contract Value (R)</label>
+            <input type="number" id="value" placeholder="e.g. 500000" required />
+          </div>
+          <div class="form-group">
+            <label for="paymentTerms">Payment Terms</label>
+            <select id="paymentTerms">
+              <option value="">Select Payment Terms</option>
+              <option value="30 Days">30 Days</option>
+              <option value="60 Days">60 Days</option>
+              <option value="90 Days">90 Days</option>
+              <option value="On Completion">On Completion</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Milestone-Based">Milestone-Based</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="">Select Status</option>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title">Personnel & Meetings</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="assignedPerson">Assigned Person</label>
+            <input type="text" id="assignedPerson" placeholder="e.g. John Doe" />
+          </div>
+          <div class="form-group">
+            <label for="meetingDate">Meeting Date</label>
+            <input type="date" id="meetingDate" />
+          </div>
+          <div class="form-group">
+            <label for="documents">Document Reference</label>
+            <input type="text" id="documents" placeholder="e.g. BOQ-2026-Rev3" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description / Scope of Work</label>
+          <textarea id="description" placeholder="Describe the scope of work..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" placeholder="Any additional information..."></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn submit-btn">Save Contract</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contract Detail Modal -->
+  <div class="modal hidden" id="detailModal">
+    <div class="modal-content detail-modal-content">
+      <div class="modal-header">
+        <h2>Contract Details</h2>
+        <button id="closeDetailBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="detailBody" class="detail-body"></div>
+      <div class="detail-actions">
+        <button id="exportPdfBtn" class="primary-btn"><i data-lucide="file-down" style="width:16px;height:16px;"></i> Export to PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span class="footer-brand">&copy; 2026 Ingwe — Contract Management Suite</span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Help Centre</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
